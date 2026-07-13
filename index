@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>학교생활 MBTI 테스트 🌸</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    font-family:'Pretendard','Arial',sans-serif;
+}
+
+body{
+    margin:0;
+    background:linear-gradient(135deg,#ffd6e8,#d8f3ff,#fff2cc);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    width:90%;
+    max-width:600px;
+    background:#ffffffcc;
+    border-radius:30px;
+    padding:35px;
+    text-align:center;
+    box-shadow:0 10px 30px #aaa;
+}
+
+h1{
+    color:#ff82b2;
+    font-size:32px;
+}
+
+.subtitle{
+    color:#777;
+    margin-bottom:20px;
+}
+
+.emoji{
+    font-size:50px;
+}
+
+.question{
+    font-size:22px;
+    color:#555;
+    margin:25px 0;
+    font-weight:bold;
+}
+
+button{
+    width:90%;
+    padding:15px;
+    margin:10px;
+    border:none;
+    border-radius:20px;
+    background:#ffd1dc;
+    color:#555;
+    font-size:17px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    background:#ffb7ce;
+}
+
+.progress{
+    height:15px;
+    background:#eee;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.bar{
+    height:100%;
+    width:0%;
+    background:#a8e6cf;
+    transition:0.5s;
+}
+
+.result{
+    display:none;
+}
+
+.result h2{
+    color:#ff7096;
+    font-size:30px;
+}
+
+.card{
+    background:#fff4f8;
+    padding:20px;
+    border-radius:25px;
+    margin-top:20px;
+    font-size:18px;
+    line-height:1.7;
+}
+
+.small{
+    color:#888;
+    font-size:14px;
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+<div id="test">
+
+<div class="emoji">🏫💗✨</div>
+
+<h1>학교생활 MBTI 테스트 🌸</h1>
+
+<p class="subtitle">
+"나는 학교에서 어떤 유형일까? 🧐💕"
+</p>
+
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+
+<div class="question" id="question">
+준비됐나요? 😽
+</div>
+
+
+<div id="answers">
+
+<button onclick="startTest()">
+테스트 시작하기 🚀
+</button>
+
+</div>
+
+
+</div>
+
+
+
+<div class="result" id="result">
+
+<div class="emoji">🎉🐰💖</div>
+
+<h2 id="type"></h2>
+
+<div class="card" id="desc"></div>
+
+
+<button onclick="location.reload()">
+다시 테스트하기 🔄
+</button>
+
+
+</div>
+
+
+
+</div>
+
+
+
+<script>
+
+
+const questions=[
+
+
+{
+q:"쉬는 시간 나는 주로...? 🏫",
+a:[
+["E","친구들과 수다 떨기 💬"],
+["I","혼자 조용히 쉬기 🌱"]
+]
+},
+
+
+{
+q:"조별 활동에서 나는...? 👥",
+a:[
+["E","먼저 의견을 내고 분위기를 이끈다 🎤"],
+["I","생각을 정리한 뒤 말한다 💭"]
+]
+},
+
+
+{
+q:"시험 공부 계획은...? 📚",
+a:[
+["J","미리 계획표를 만든다 📅"],
+["P","상황에 맞게 유동적으로 한다 🌈"]
+]
+},
+
+
+{
+q:"친구 고민 상담을 할 때 나는...? 💕",
+a:[
+["F","공감하며 위로한다 🧸"],
+["T","해결 방법을 찾아준다 🔍"]
+]
+},
+
+
+{
+q:"수업 시간 나는...? ✏️",
+a:[
+["S","선생님 설명을 꼼꼼히 기록한다 📒"],
+["N","새로운 아이디어를 생각한다 💡"]
+]
+},
+
+
+{
+q:"학교 축제 준비를 한다면...? 🎪",
+a:[
+["E","사람들과 함께 준비하는 게 즐겁다 🎉"],
+["I","맡은 역할을 집중해서 한다 🌸"]
+]
+},
+
+
+{
+q:"숙제가 갑자기 생겼다면...? 📝",
+a:[
+["J","바로 계획을 세운다 📌"],
+["P","마감 전에 해결한다 😎"]
+]
+},
+
+
+{
+q:"친구가 실수했을 때...? 🤭",
+a:[
+["F","괜찮다고 먼저 말해준다 💗"],
+["T","왜 그런지 분석한다 🤓"]
+]
+},
+
+
+{
+q:"새로운 동아리에 들어간다면...? 🎨",
+a:[
+["E","새 친구 만나는 게 기대된다 🥳"],
+["I","조용히 분위기를 파악한다 👀"]
+]
+},
+
+
+{
+q:"수행평가 준비 방법은...? 📖",
+a:[
+["J","계획표대로 차근차근 준비한다 ⭐"],
+["P","아이디어가 떠오르면 바로 시작한다 🌟"]
+]
+},
+
+
+{
+q:"문제를 풀 때 나는...? 🧠",
+a:[
+["S","배운 방법을 활용한다 📘"],
+["N","새로운 방법을 찾아본다 🚀"]
+]
+},
+
+
+{
+q:"친구들과 놀 때 나는...? 🎈",
+a:[
+["E","많은 친구와 함께 놀고 싶다 👫"],
+["I","소수의 친한 친구가 좋다 💕"]
+]
+}
+
+
+];
+
+
+let index=0;
+
+let score={
+E:0,
+I:0,
+S:0,
+N:0,
+T:0,
+F:0,
+J:0,
+P:0
+};
+
+
+
+function startTest(){
+
+index=0;
+
+showQuestion();
+
+}
+
+
+
+function showQuestion(){
+
+
+let q=questions[index];
+
+document.getElementById("question").innerHTML=
+(index+1)+"번째 질문 💭<br><br>"+q.q;
+
+
+let html="";
+
+
+q.a.forEach(answer=>{
+
+html+=`
+<button onclick="selectAnswer('${answer[0]}')">
+${answer[1]}
+</button>
+`;
+
+});
+
+
+document.getElementById("answers").innerHTML=html;
+
+
+document.getElementById("bar").style.width=
+((index)/questions.length*100)+"%";
+
+
+}
+
+
+
+function selectAnswer(type){
+
+score[type]++;
+
+
+index++;
+
+
+if(index<questions.length){
+
+showQuestion();
+
+}
+
+else{
+
+showResult();
+
+}
+
+}
+
+
+
+function showResult(){
+
+
+document.getElementById("test").style.display="none";
+
+document.getElementById("result").style.display="block";
+
+
+let mbti="";
+
+
+mbti += score.E>=score.I ? "E":"I";
+
+mbti += score.S>=score.N ? "S":"N";
+
+mbti += score.T>=score.F ? "T":"F";
+
+mbti += score.J>=score.P ? "J":"P";
+
+
+
+let results={
+
+
+"ENFP":
+"🌈 학교 분위기 메이커!<br>친구들에게 에너지를 주는 밝은 학생이에요 💕 새로운 활동을 좋아하고 아이디어가 넘쳐요!",
+
+
+"ISTJ":
+"📚 완벽한 계획형 학생!<br>책임감이 강하고 맡은 일을 끝까지 해내는 믿음직한 친구예요 ⭐",
+
+
+"INFJ":
+"🌙 조용한 리더형!<br>깊게 생각하고 친구들의 마음을 잘 이해하는 따뜻한 학생이에요 🧸",
+
+
+"ESTP":
+"🔥 행동파 도전왕!<br>새로운 경험을 좋아하고 학교생활을 재미있게 만드는 에너지 넘치는 친구예요!",
+
+
+"ISFP":
+"🌸 감성 가득 예술가!<br>조용하지만 자신만의 개성과 따뜻함이 있는 학생이에요!",
+
+
+"ENTJ":
+"👑 학교 리더형!<br>목표를 세우고 친구들을 이끄는 추진력 있는 학생이에요!",
+
+
+"INTP":
+"💡 아이디어 연구자!<br>궁금한 것을 깊게 탐구하는 창의적인 학생이에요!",
+
+
+"ESFJ":
+"💗 친화력 최고 인기쟁이!<br>친구를 챙기고 협력하는 능력이 뛰어나요!"
+
+
+};
+
+
+
+document.getElementById("type").innerHTML=
+"나의 학교 MBTI는 "+mbti+" 🎀";
+
+
+document.getElementById("desc").innerHTML=
+results[mbti] || 
+"✨ 특별한 나만의 유형이에요!<br>학교생활 속 다양한 모습이 모두 멋져요 💖";
+
+
+}
+
+
+
+</script>
+
+
+</body>
+</html>
