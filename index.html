@@ -8,6 +8,9 @@
 
 <title>학교생활 MBTI 테스트 🌸</title>
 
+<!-- 결과 이미지 저장 기능 -->
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+
 
 <style>
 
@@ -34,188 +37,81 @@ body{
     linear-gradient(
     135deg,
     #ffd9ec,
-    #d9f4ff,
-    #fff5c7
+    #d9f5ff,
+    #fff3bd
     );
 
-    overflow-x:hidden;
-
 }
-
-
-/* 움직이는 이모티콘 배경 */
-
-body::before{
-
-content:"🐰 🌸 💗 ✨ 🧸 🌈 ⭐";
-
-position:fixed;
-
-top:20%;
-
-left:-100px;
-
-font-size:70px;
-
-opacity:0.15;
-
-animation:bgMove 20s infinite linear;
-
-}
-
-
-@keyframes bgMove{
-
-from{
-transform:translateX(0);
-}
-
-to{
-transform:translateX(120vw);
-}
-
-}
-
-
 
 
 
 .container{
 
+    width:90%;
 
-width:90%;
+    max-width:650px;
 
-max-width:650px;
+    background:#ffffffdd;
 
-background:#ffffffdd;
+    border-radius:35px;
 
-border-radius:35px;
+    padding:35px;
 
-padding:35px;
+    text-align:center;
 
-text-align:center;
-
-box-shadow:
-
-0 15px 40px rgba(0,0,0,0.15);
-
+    box-shadow:
+    0 15px 40px rgba(0,0,0,0.15);
 
 }
-
-
 
 
 
 .topMenu{
 
-display:flex;
+    display:flex;
 
-justify-content:center;
+    justify-content:center;
 
-gap:10px;
-
-margin-bottom:15px;
-
+    gap:10px;
 
 }
-
 
 
 .topMenu button{
 
-width:auto;
+    width:auto;
 
-padding:10px 18px;
+    padding:10px 15px;
 
-font-size:14px;
-
-}
-
-
-
-
-
-button{
-
-
-width:90%;
-
-padding:16px;
-
-margin:10px;
-
-
-border:none;
-
-border-radius:25px;
-
-
-background:#ffd1df;
-
-
-font-size:17px;
-
-color:#555;
-
-
-cursor:pointer;
-
-
-transition:0.3s;
-
+    font-size:14px;
 
 }
-
-
-
-button:hover{
-
-transform:scale(1.05);
-
-background:#ffb5ce;
-
-}
-
-
 
 
 
 .title{
 
+    color:#ff82b2;
 
-font-size:34px;
-
-color:#ff82b2;
-
-margin-bottom:10px;
-
+    font-size:34px;
 
 }
-
-
 
 
 
 .subtitle{
 
-
-color:#777;
-
-font-size:17px;
-
+    color:#777;
 
 }
 
 
 
-
 .character{
 
+    font-size:75px;
 
-font-size:75px;
-
-animation:bounce 1.2s infinite;
-
+    animation:bounce 1s infinite;
 
 }
 
@@ -223,33 +119,27 @@ animation:bounce 1.2s infinite;
 
 @keyframes bounce{
 
+    50%{
 
-50%{
+        transform:translateY(-15px);
 
-transform:translateY(-15px);
+    }
 
 }
-
-}
-
-
-
 
 
 
 .progressBox{
 
+    width:100%;
 
-height:15px;
+    height:15px;
 
-background:#eee;
+    background:#eee;
 
-border-radius:20px;
+    border-radius:20px;
 
-overflow:hidden;
-
-margin:25px 0;
-
+    overflow:hidden;
 
 }
 
@@ -257,173 +147,150 @@ margin:25px 0;
 
 .progress{
 
+    width:0%;
 
-height:100%;
+    height:100%;
 
-width:0%;
+    background:#a8e6cf;
 
-background:#a8e6cf;
-
-transition:0.5s;
-
+    transition:.5s;
 
 }
-
-
 
 
 
 .question{
 
+    font-size:22px;
 
-font-size:22px;
+    font-weight:bold;
 
-font-weight:bold;
+    color:#555;
 
-color:#555;
+    margin:25px;
 
-line-height:1.6;
-
-margin:25px 0;
-
+    line-height:1.5;
 
 }
 
 
 
+button{
 
+    width:90%;
 
-.answerBox button{
+    padding:15px;
 
+    margin:10px;
 
-background:#fff0f5;
+    border:none;
 
-border:2px solid #ffd1df;
+    border-radius:25px;
 
+    background:#ffd1df;
 
-}
+    font-size:17px;
 
+    cursor:pointer;
 
-
-
-
-.answerBox button:hover{
-
-
-background:#ffd1df;
-
+    transition:.3s;
 
 }
 
 
+
+button:hover{
+
+    transform:scale(1.05);
+
+    background:#ffb6cf;
+
+}
 
 
 
 .hidden{
 
-display:none;
+    display:none;
 
 }
 
 
+
+.answer{
+
+    background:#fff4fa;
+
+}
 
 
 
 .resultCard{
 
+    background:#fff4fa;
 
-background:#fff4fa;
+    border-radius:30px;
 
-border-radius:30px;
+    padding:25px;
 
-padding:25px;
+    line-height:1.8;
 
-font-size:18px;
-
-line-height:1.8;
-
-margin-top:20px;
-
+    font-size:18px;
 
 }
-
-
 
 
 
 .resultTitle{
 
-
-font-size:30px;
-
-color:#ff7096;
-
+    color:#ff7096;
 
 }
-
-
 
 
 
 .matchBox{
 
+    background:#effaff;
 
-background:#effaff;
+    border-radius:25px;
 
-border-radius:25px;
+    padding:20px;
 
-padding:20px;
-
-margin-top:20px;
-
+    margin-top:20px;
 
 }
-
-
 
 
 
 input{
 
+    width:85%;
 
-width:85%;
+    padding:12px;
 
-padding:14px;
+    border-radius:20px;
 
-border-radius:20px;
-
-border:2px solid #ffd1df;
-
-font-size:16px;
-
+    border:2px solid #ffd1df;
 
 }
-
-
-
-
 
 
 
 .rankTitle{
 
-color:#ff82b2;
+    color:#ff82b2;
 
 }
-
-
-
 
 
 .small{
 
-font-size:14px;
+    color:#888;
 
-color:#888;
+    font-size:14px;
 
 }
-
-
 
 
 
@@ -433,12 +300,11 @@ color:#888;
 
 
 
-
 <body>
 
 
-<div class="container">
 
+<div class="container">
 
 
 <div class="topMenu">
@@ -446,7 +312,7 @@ color:#888;
 
 <button onclick="musicToggle()">
 
-🎵 음악 ON/OFF
+🎵 음악
 
 </button>
 
@@ -459,6 +325,7 @@ color:#888;
 
 
 </div>
+
 
 
 
@@ -476,7 +343,6 @@ color:#888;
 </div>
 
 
-
 <h1 class="title">
 
 학교생활 MBTI 테스트 🌸
@@ -486,10 +352,9 @@ color:#888;
 
 <p class="subtitle">
 
-나는 학교에서 어떤 유형일까? 🏫💕
+학교에서 나는 어떤 친구일까? 🏫💕
 
 </p>
-
 
 
 
@@ -503,7 +368,6 @@ color:#888;
 
 
 
-
 <div class="question" id="question">
 
 준비됐나요? 😽
@@ -512,7 +376,7 @@ color:#888;
 
 
 
-<div class="answerBox" id="answers">
+<div id="answers">
 
 
 <button onclick="startTest()">
@@ -527,7 +391,6 @@ color:#888;
 
 
 </div>
-
 
 
 
@@ -556,24 +419,22 @@ color:#888;
 
 
 
-<div class="resultCard" id="resultCard">
+<div id="resultCard" class="resultCard">
 
 
 </div>
 
 
 
-
 <button onclick="saveResult()">
 
-📸 결과 이미지 저장하기
+📸 결과 저장하기
 
 </button>
 
 
 
-
-<div class="matchBox" id="matchResult">
+<div id="matchResult" class="matchBox">
 
 
 </div>
@@ -582,10 +443,9 @@ color:#888;
 
 <button onclick="restart()">
 
-🔄 다시 테스트하기
+🔄 다시 하기
 
 </button>
-
 
 
 </div>
@@ -597,8 +457,7 @@ color:#888;
 
 
 
-
-<!-- 친구 비교 -->
+<!-- 친구 비교 화면 -->
 
 
 <div id="rankingScreen" class="hidden">
@@ -621,17 +480,19 @@ color:#888;
 
 <input id="friends"
 
-placeholder="예) ENFP ISTJ ISFP">
+placeholder="예: ENFP ISTJ ISFP">
+
 
 
 <button onclick="calculateRanking()">
 
-📊 결과 보기
+📊 분석하기
 
 </button>
 
 
-<div class="matchBox" id="rankingResult">
+
+<div id="rankingResult" class="matchBox">
 
 아직 데이터가 없어요 🐰
 
@@ -646,7 +507,10 @@ placeholder="예) ENFP ISTJ ISFP">
 </button>
 
 
+
 </div>
+
+
 
 
 
@@ -667,338 +531,254 @@ placeholder="예) ENFP ISTJ ISFP">
 
 
 
-
 <script>
-
-
-// ================================
-// 학교생활 MBTI 질문 데이터 🌸
-// ================================
-
 
 const questions = [
 
 {
-q:"아침 등교 후 나는...? 🌞",
+q:"아침 등교 후 나는? 🌞",
 emoji:"🐰",
-answers:[
-["E","친구들에게 먼저 인사하고 이야기한다 💬","E"],
-["E","교실 분위기를 밝게 만든다 🌈","E"],
-["I","자리에 앉아 조용히 준비한다 📚","I"],
-["I","혼자 생각하며 하루 계획을 세운다 💭","I"]
+a:[
+["E","친구들에게 먼저 인사한다 💬"],
+["E","교실 분위기를 밝게 만든다 🌈"],
+["I","조용히 자리에 앉아 준비한다 📚"],
+["I","혼자 생각하며 하루를 준비한다 💭"]
 ]
 },
 
-
 {
-q:"쉬는 시간 나의 모습은...? 🏫",
+q:"쉬는 시간 나는? 🏫",
 emoji:"🐱",
-answers:[
-["E","친구들과 모여 수다를 떤다 🗣️","E"],
-["E","새로운 친구와 친해진다 💕","E"],
-["I","혼자 음악을 듣거나 쉰다 🎧","I"],
-["I","다음 수업 준비를 한다 ✏️","I"]
+a:[
+["E","친구들과 모여 이야기한다 🗣️"],
+["E","새로운 친구에게 먼저 다가간다 💕"],
+["I","혼자 쉬거나 음악을 듣는다 🎧"],
+["I","다음 수업 준비를 한다 ✏️"]
 ]
 },
 
-
-
 {
-q:"조별 수행평가를 한다면...? 👥",
+q:"조별 수행평가를 한다면? 👥",
 emoji:"🐻",
-answers:[
-["E","친구들을 이끌며 역할을 정한다 🎤","E"],
-["E","아이디어를 적극적으로 낸다 💡","E"],
-["I","맡은 일을 조용히 완성한다 📝","I"],
-["I","생각을 정리한 후 의견을 말한다 🌱","I"]
+a:[
+["E","친구들을 이끌고 역할을 정한다 🎤"],
+["E","아이디어를 적극적으로 낸다 💡"],
+["I","맡은 일을 조용히 수행한다 📝"],
+["I","생각 후 의견을 말한다 🌱"]
 ]
 },
 
-
-
 {
-q:"시험 기간 공부 방법은...? 📖",
+q:"시험 공부 스타일은? 📚",
 emoji:"🐼",
-answers:[
-["J","미리 계획표를 만든다 📅","J"],
-["J","매일 공부량을 정한다 ⭐","J"],
-["P","그날 하고 싶은 것부터 한다 🌈","P"],
-["P","마감 전에 집중해서 한다 🔥","P"]
+a:[
+["J","계획표를 만들어 공부한다 📅"],
+["J","목표량을 정하고 실천한다 ⭐"],
+["P","상황에 따라 공부한다 🌈"],
+["P","마감 직전에 집중한다 🔥"]
 ]
 },
 
-
-
 {
-q:"친구가 고민을 이야기한다면...? 💗",
+q:"친구가 고민을 말하면? 💗",
 emoji:"🐶",
-answers:[
-["F","먼저 공감하고 위로한다 🧸","F"],
-["F","친구 감정을 생각해준다 🌸","F"],
-["T","해결 방법을 찾아준다 🔍","T"],
-["T","논리적으로 조언한다 🧠","T"]
+a:[
+["F","먼저 공감하고 위로한다 🧸"],
+["F","친구 기분을 생각한다 🌸"],
+["T","해결 방법을 찾아준다 🔍"],
+["T","논리적으로 조언한다 🧠"]
 ]
 },
 
-
-
 {
-q:"수업 시간 나는...? ✏️",
+q:"수업 시간 나는? ✏️",
 emoji:"🦊",
-answers:[
-["S","선생님의 설명을 꼼꼼히 기록한다 📒","S"],
-["S","배운 내용을 정확히 기억한다 📚","S"],
-["N","새로운 생각을 떠올린다 💡","N"],
-["N","다른 관점으로 생각한다 🚀","N"]
+a:[
+["S","필기를 꼼꼼하게 한다 📒"],
+["S","배운 내용을 기억한다 📖"],
+["N","새로운 생각을 떠올린다 💡"],
+["N","다른 관점으로 생각한다 🚀"]
 ]
 },
 
-
-
 {
-q:"학교 축제를 준비한다면...? 🎪",
+q:"학교 축제를 준비한다면? 🎪",
 emoji:"🐰",
-answers:[
-["E","많은 친구와 함께 준비하고 싶다 🎉","E"],
-["E","무대나 활동에 참여한다 🎤","E"],
-["I","뒤에서 준비를 돕는다 🌱","I"],
-["I","혼자 맡은 역할에 집중한다 ⭐","I"]
+a:[
+["E","친구들과 함께 즐겁게 준비한다 🎉"],
+["E","무대 활동도 도전한다 🎤"],
+["I","뒤에서 준비를 돕는다 🌱"],
+["I","맡은 역할에 집중한다 ⭐"]
 ]
 },
 
-
-
 {
-q:"급식 시간 나는...? 🍱",
+q:"급식 시간 나는? 🍱",
 emoji:"🐹",
-answers:[
-["E","친구들과 함께 먹으며 이야기한다 💬","E"],
-["E","새로운 친구와 같이 먹는다 👫","E"],
-["I","조용히 식사를 즐긴다 🍚","I"],
-["I","혼자만의 시간을 가진다 🌸","I"]
+a:[
+["E","친구들과 같이 먹는다 💬"],
+["E","여러 친구와 이야기한다 🌈"],
+["I","조용히 식사한다 🍚"],
+["I","혼자 쉬는 시간을 가진다 🌸"]
 ]
 },
 
-
-
 {
-q:"수행평가 발표 전 나는...? 🎤",
+q:"발표 전 나는? 🎤",
 emoji:"🐯",
-answers:[
-["E","친구들 앞에서 발표하는 게 기대된다 😆","E"],
-["E","발표 분위기를 즐긴다 ✨","E"],
-["I","긴장하지만 준비한 내용을 보여준다 📖","I"],
-["I","조용히 연습한다 🎧","I"]
+a:[
+["E","사람 앞에서 말하는 게 좋다 😆"],
+["E","발표를 즐긴다 ✨"],
+["I","혼자 연습하며 준비한다 📖"],
+["I","조용히 긴장을 푼다 🎧"]
 ]
 },
 
-
-
 {
-q:"새로운 동아리에 들어간다면...? 🎨",
+q:"새로운 동아리에 가입한다면? 🎨",
 emoji:"🐥",
-answers:[
-["E","새로운 사람을 만나는 게 기대된다 🌈","E"],
-["E","활동을 적극적으로 참여한다 🔥","E"],
-["I","먼저 분위기를 관찰한다 👀","I"],
-["I","천천히 적응한다 🌱","I"]
+a:[
+["E","새로운 친구를 만나고 싶다 🌈"],
+["E","적극적으로 참여한다 🔥"],
+["I","먼저 분위기를 본다 👀"],
+["I","천천히 적응한다 🌱"]
 ]
 },
 
-
-
 {
-q:"친구가 실수했을 때 나는...? 😢",
+q:"친구가 실수했다면? 😢",
 emoji:"🐰",
-answers:[
-["F","괜찮다고 먼저 말해준다 💕","F"],
-["F","친구 마음을 살펴본다 🧸","F"],
-["T","왜 문제가 생겼는지 생각한다 🤔","T"],
-["T","해결책을 알려준다 💡","T"]
+a:[
+["F","괜찮다고 위로한다 💕"],
+["F","친구 마음을 살핀다 🧸"],
+["T","원인을 분석한다 🤔"],
+["T","해결책을 제시한다 💡"]
 ]
 },
 
-
-
 {
-q:"학교생활 계획은...? 📅",
+q:"학교 일정 관리는? 📅",
 emoji:"🐼",
-answers:[
-["J","시험과 과제를 미리 정리한다 ✔️","J"],
-["J","계획대로 움직이는 편이다 ⭐","J"],
-["P","상황에 따라 바꾼다 🌈","P"],
-["P","즉흥적으로 결정한다 🎲","P"]
+a:[
+["J","미리 계획한다 ✔️"],
+["J","체계적으로 준비한다 ⭐"],
+["P","그때그때 결정한다 🎲"],
+["P","즉흥적으로 한다 🌈"]
 ]
 },
 
-
-
 {
-q:"문제를 해결할 때 나는...? 🧩",
+q:"문제를 해결할 때? 🧩",
 emoji:"🦄",
-answers:[
-["S","경험했던 방법을 활용한다 📘","S"],
-["S","검증된 방법을 선호한다 ✔️","S"],
-["N","새로운 방법을 찾아본다 💡","N"],
-["N","상상하며 해결한다 🚀","N"]
+a:[
+["S","기존 방법을 활용한다 📘"],
+["S","검증된 방법을 선호한다 ✔️"],
+["N","새로운 방법을 찾는다 💡"],
+["N","창의적으로 해결한다 🚀"]
 ]
 },
 
-
-
 {
-q:"친구들과 여행 계획을 세운다면...? 🚌",
+q:"친구들과 여행 간다면? 🚌",
 emoji:"🐻",
-answers:[
-["J","일정표를 만든다 📋","J"],
-["J","준비물을 미리 챙긴다 🎒","J"],
-["P","그때그때 정한다 😎","P"],
-["P","새로운 상황을 즐긴다 🌈","P"]
+a:[
+["J","일정을 계획한다 📋"],
+["J","준비물을 미리 챙긴다 🎒"],
+["P","즉흥적으로 즐긴다 😎"],
+["P","새로운 상황을 좋아한다 🌈"]
 ]
 },
 
-
-
 {
-q:"학교생활에서 가장 중요한 것은...? 💖",
+q:"학교생활에서 중요한 것은? 💖",
 emoji:"🌸",
-answers:[
-["F","친구들과 좋은 관계 💕","F"],
-["F","서로 배려하는 분위기 🌷","F"],
-["T","효율적으로 목표 달성하기 🏆","T"],
-["T","문제를 해결하는 능력 💡","T"]
+a:[
+["F","좋은 친구 관계 💕"],
+["F","서로 배려하기 🌷"],
+["T","효율적인 결과 만들기 🏆"],
+["T","문제 해결하기 💡"]
 ]
 },
 
-
-
 {
-q:"나의 학교생활 스타일은...? ⭐",
+q:"나의 학교생활 스타일은? ⭐",
 emoji:"🎀",
-answers:[
-["N","상상하고 새로운 것을 만드는 스타일 ✨","N"],
-["N","아이디어가 많은 스타일 💡","N"],
-["S","꼼꼼하고 안정적인 스타일 📚","S"],
-["S","현실적인 스타일 🌱","S"]
+a:[
+["N","새로운 아이디어를 좋아한다 ✨"],
+["N","상상하는 것을 좋아한다 🌈"],
+["S","꼼꼼하고 현실적이다 📚"],
+["S","안정적인 것을 좋아한다 🌱"]
 ]
 }
-
-
 
 ];
 
 
 
+let index=0;
 
 
-// ================================
-// 변수 설정
-// ================================
+let score={};
 
+let musicOn=false;
 
-let current = 0;
-
-
-let score = {
-
-E:0,
-I:0,
-S:0,
-N:0,
-T:0,
-F:0,
-J:0,
-P:0
-
-};
-
-
-
-
-// ================================
-// 테스트 시작
-// ================================
 
 
 function startTest(){
 
-
-current=0;
-
+index=0;
 
 score={
-
-E:0,
-I:0,
-S:0,
-N:0,
-T:0,
-F:0,
-J:0,
-P:0
-
+E:0,I:0,
+S:0,N:0,
+T:0,F:0,
+J:0,P:0
 };
 
-
 showQuestion();
-
 
 }
 
 
 
 
-
-// ================================
-// 질문 출력
-// ================================
-
-
 function showQuestion(){
 
-
-let q=questions[current];
+let q=questions[index];
 
 
 document.getElementById("character").innerHTML=q.emoji;
 
 
 document.getElementById("question").innerHTML=
-
-(current+1)+"/16 💭<br><br>"+q.q;
-
+`${index+1}/16 💭<br><br>${q.q}`;
 
 
 document.getElementById("progressBar").style.width=
-
-((current)/questions.length*100)+"%";
+(index/questions.length*100)+"%";
 
 
 
 let html="";
 
 
-
-q.answers.forEach(a=>{
+q.a.forEach(item=>{
 
 
 html+=`
 
-<button onclick="selectAnswer('${a[2]}')">
+<button onclick="answer('${item[0]}')">
 
-${a[1]}
+${item[1]}
 
 </button>
 
 `;
 
-
 });
 
 
-
 document.getElementById("answers").innerHTML=html;
-
 
 
 }
@@ -1006,22 +786,16 @@ document.getElementById("answers").innerHTML=html;
 
 
 
-// ================================
-// 선택 저장
-// ================================
 
-
-function selectAnswer(type){
-
+function answer(type){
 
 score[type]++;
 
 
-current++;
+index++;
 
 
-
-if(current < questions.length){
+if(index<questions.length){
 
 showQuestion();
 
@@ -1029,179 +803,54 @@ showQuestion();
 
 else{
 
-showResult();
+result();
+
+}
 
 }
 
 
-}
-// ================================
-// MBTI 결과 데이터 🌸
-// ================================
 
 
-const results = {
-
-"INTJ":{
-emoji:"🧠🌙",
-title:"전략가형 학생",
-desc:"혼자서도 목표를 세우고 차근차근 해결하는 계획형 친구예요 📚✨<br>시험 준비와 프로젝트에서 강한 집중력을 보여줘요!",
-match:"ENFP, ENTP"
-},
-
-
-"INTP":{
-emoji:"💡🐱",
-title:"아이디어 연구자",
-desc:"궁금한 것을 깊게 파고드는 탐구형 학생이에요 🔍✨<br>새로운 생각과 창의적인 아이디어가 많아요!",
-match:"ENFJ, ENTJ"
-},
-
-
-"ENTJ":{
-emoji:"👑🔥",
-title:"학교 리더형",
-desc:"목표를 정하고 친구들을 이끄는 추진력 있는 학생이에요 🏆<br>조별 활동에서 멋진 리더 역할을 해요!",
-match:"INFP, INTP"
-},
-
-
-"ENTP":{
-emoji:"⚡🌈",
-title:"아이디어 발전소",
-desc:"새로운 도전을 좋아하고 재미있는 방법을 찾는 학생이에요 💡<br>학교생활에 활력을 불어넣어요!",
-match:"INFJ, INTJ"
-},
-
-
-"INFJ":{
-emoji:"🌙🧸",
-title:"따뜻한 조언자",
-desc:"친구들의 마음을 잘 이해하고 깊게 생각하는 학생이에요 💕<br>조용하지만 큰 영향력을 가진 유형이에요!",
-match:"ENFP, ENTP"
-},
-
-
-"INFP":{
-emoji:"🌸🦄",
-title:"감성 크리에이터",
-desc:"자신만의 가치와 생각이 뚜렷한 창의적인 학생이에요 🎨<br>좋아하는 분야에서 빛나는 유형이에요!",
-match:"ENTJ, ENFJ"
-},
-
-
-"ENFJ":{
-emoji:"💗🌈",
-title:"친구 사랑 리더",
-desc:"친구들을 챙기고 분위기를 좋게 만드는 학생이에요 🥰<br>협력 활동에서 뛰어난 능력을 보여요!",
-match:"INFP, ISFP"
-},
-
-
-"ENFP":{
-emoji:"🎉🐰",
-title:"학교 분위기 메이커",
-desc:"밝은 에너지와 긍정적인 분위기를 만드는 학생이에요 🌈<br>새로운 경험을 즐기는 모험가예요!",
-match:"INFJ, INTJ"
-},
-
-
-"ISTJ":{
-emoji:"📚🐼",
-title:"성실한 모범생",
-desc:"책임감이 강하고 맡은 일을 끝까지 해내는 학생이에요 ⭐<br>친구들이 믿고 의지하는 유형이에요!",
-match:"ESFP, ENFP"
-},
-
-
-"ISFJ":{
-emoji:"🧸🌷",
-title:"다정한 지원자",
-desc:"친구를 배려하고 꼼꼼하게 챙기는 따뜻한 학생이에요 💕",
-match:"ESFP, ESTP"
-},
-
-
-"ESTJ":{
-emoji:"📋👑",
-title:"실행력 최고 학생",
-desc:"계획을 세우고 목표를 이루는 능력이 뛰어나요 🏆<br>학교 활동에서 중심 역할을 해요!",
-match:"ISFP, ISTP"
-},
-
-
-"ESFJ":{
-emoji:"💖🐶",
-title:"친화력 최고",
-desc:"친구들과 잘 어울리고 학교 분위기를 밝게 만드는 학생이에요 🌸",
-match:"ISFP, ISTP"
-},
-
-
-"ISTP":{
-emoji:"🔧🐱",
-title:"문제 해결 전문가",
-desc:"문제가 생기면 차분하게 해결하는 능력이 뛰어난 학생이에요 💡",
-match:"ESFJ, ESTJ"
-},
-
-
-"ISFP":{
-emoji:"🎨🌸",
-title:"감성 예술가",
-desc:"자신만의 개성과 감각을 가진 부드러운 학생이에요 ✨",
-match:"ESFJ, ENFJ"
-},
-
-
-"ESTP":{
-emoji:"🔥🏃",
-title:"행동파 도전자",
-desc:"새로운 경험을 좋아하고 직접 행동하는 에너지 넘치는 학생이에요!",
-match:"ISFJ, ISTJ"
-},
-
-
-"ESFP":{
-emoji:"🎵🌈",
-title:"즐거운 친구",
-desc:"학교생활을 재미있게 만들고 사람들과 어울리는 것을 좋아해요 💕",
-match:"ISTJ, ISFJ"
-}
-
-
-};
-
-
-
-
-// ================================
-// 결과 계산
-// ================================
-
-
-function showResult(){
+function result(){
 
 
 let mbti="";
 
 
-mbti += score.E >= score.I ? "E":"I";
+mbti += score.E>=score.I?"E":"I";
 
-mbti += score.S >= score.N ? "S":"N";
+mbti += score.S>=score.N?"S":"N";
 
-mbti += score.T >= score.F ? "T":"F";
+mbti += score.T>=score.F?"T":"F";
 
-mbti += score.J >= score.P ? "J":"P";
+mbti += score.J>=score.P?"J":"P";
 
 
 
-let result=results[mbti];
+let data={
+
+ENFP:"🎉 분위기 메이커<br>친구들에게 에너지를 주는 밝은 학생이에요 🌈",
+
+ISTJ:"📚 성실한 계획형<br>책임감 있고 믿음직한 학생이에요 ⭐",
+
+INFJ:"🌙 따뜻한 조언자<br>친구 마음을 잘 이해해요 💕",
+
+ENTJ:"👑 리더형<br>목표를 향해 나아가는 학생이에요 🏆",
+
+ISFP:"🎨 감성 예술가<br>자신만의 개성이 있어요 🌸",
+
+ESFJ:"💗 친화력 최고<br>친구들과 잘 어울려요 🥰",
+
+INTP:"💡 아이디어 연구자<br>창의적인 생각이 많아요 🚀",
+
+ESTP:"🔥 행동파 도전자<br>새로운 경험을 좋아해요"
+
+};
 
 
 
 document.getElementById("testScreen").classList.add("hidden");
-
 
 document.getElementById("resultScreen").classList.remove("hidden");
 
@@ -1209,24 +858,9 @@ document.getElementById("resultScreen").classList.remove("hidden");
 
 document.getElementById("resultCard").innerHTML=
 
-
 `
-<h2>${result.emoji}</h2>
-
-<h2>${mbti} - ${result.title}</h2>
-
-<p>
-
-${result.desc}
-
-</p>
-
-<p>
-
-✨ 나와 잘 맞는 친구 : ${result.match}
-
-</p>
-
+<h2>${mbti} 🎀</h2>
+<p>${data[mbti]||"✨ 특별한 나만의 유형이에요!"}</p>
 `;
 
 
@@ -1234,46 +868,61 @@ ${result.desc}
 document.getElementById("matchResult").innerHTML=
 
 `
-💌 추천 친구 유형 💌
+💌 잘 맞는 친구 추천 💌
 
 <br><br>
 
-${result.match} 친구와 함께하면
+${mbti}와 잘 맞는 친구는
 
-서로 부족한 부분을 채워줄 수 있어요 🌸
+ENFP, ISFJ 유형이에요 🌸
 
 `;
-
-
 
 }
 
 
 
 
+function musicToggle(){
 
-// ================================
-// 결과 이미지 저장 📸
-// ================================
+let music=document.getElementById("music");
+
+
+if(musicOn){
+
+music.pause();
+
+musicOn=false;
+
+}
+
+else{
+
+music.play();
+
+musicOn=true;
+
+}
+
+}
+
+
 
 
 function saveResult(){
 
 
-let card=document.getElementById("resultCard");
-
-
-html2canvas(card).then(canvas=>{
+html2canvas(
+document.getElementById("resultCard")
+)
+.then(canvas=>{
 
 
 let link=document.createElement("a");
 
-
-link.download="학교생활_MBti_결과.png";
-
+link.download="학교생활_MBti.png";
 
 link.href=canvas.toDataURL();
-
 
 link.click();
 
@@ -1286,113 +935,46 @@ link.click();
 
 
 
-// ================================
-// 음악 기능 🎵
-// ================================
-
-
-let playing=false;
-
-
-function musicToggle(){
-
-
-let music=document.getElementById("music");
-
-
-if(playing){
-
-
-music.pause();
-
-playing=false;
-
-
-}
-
-else{
-
-
-music.play();
-
-playing=true;
-
-
-}
-
-
-}
-
-
-
-
-
-// ================================
-// 친구 비교 기능 🏆
-// ================================
-
-
 function openRanking(){
 
 
-document.getElementById("testScreen")
-.classList.add("hidden");
+document.getElementById("testScreen").classList.add("hidden");
 
+document.getElementById("resultScreen").classList.add("hidden");
 
-document.getElementById("resultScreen")
-.classList.add("hidden");
-
-
-document.getElementById("rankingScreen")
-.classList.remove("hidden");
+document.getElementById("rankingScreen").classList.remove("hidden");
 
 
 }
-
 
 
 
 function backHome(){
 
+document.getElementById("rankingScreen").classList.add("hidden");
 
-document.getElementById("rankingScreen")
-.classList.add("hidden");
-
-
-document.getElementById("testScreen")
-.classList.remove("hidden");
-
+document.getElementById("testScreen").classList.remove("hidden");
 
 }
-
-
 
 
 
 function calculateRanking(){
 
 
-let input=document.getElementById("friends").value;
+let text=document.getElementById("friends").value;
 
 
-let list=input.toUpperCase().split(" ");
+let arr=text.toUpperCase().split(" ");
 
 
 let count={};
 
 
 
-list.forEach(type=>{
+arr.forEach(x=>{
 
-
-if(type.length===4){
-
-
-count[type]=(count[type]||0)+1;
-
-
-}
-
+count[x]=(count[x]||0)+1;
 
 });
 
@@ -1403,15 +985,13 @@ let max="";
 let value=0;
 
 
+for(let x in count){
 
-for(let key in count){
+if(count[x]>value){
 
+value=count[x];
 
-if(count[key]>value){
-
-value=count[key];
-
-max=key;
+max=x;
 
 }
 
@@ -1421,38 +1001,35 @@ max=key;
 
 document.getElementById("rankingResult").innerHTML=
 
-
 `
 
-🏆 가장 많은 MBTI
+🏆 가장 많은 유형
 
 <br><br>
 
 <strong>${max}</strong>
 
-<br><br>
+<br>
 
-${value}명의 친구가 이 유형이에요 🎉
+${value}명
+
+🎉
 
 `;
 
-
-
 }
 
-
-
-
-
-// ================================
-// 다시 시작 🔄
-// ================================
 
 
 function restart(){
 
-
 location.reload();
 
-
 }
+</script>
+
+
+
+</body>
+
+</html>
